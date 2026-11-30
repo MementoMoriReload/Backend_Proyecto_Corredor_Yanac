@@ -1,5 +1,7 @@
-
-# Proyecto de Gestión de Tickets PanalSuite
+# Proyecto de Gestión de Tickets PanalSuite (Backend)
+- Observaciones
+--
+Emulacion funcional exclusivamente en API <= 36
 
 ## Intregrantes
 
@@ -9,7 +11,32 @@
 ## Información General
 
 ### Arquitectura
-Frontend Kotlin → API Gateway (Puerto 8080) → Panalsuite (Puerto 8081) → Base de Datos MySQL **panalsuite_db**.
+ Base de Datos MySQL **panalsuite_db** → Panalsuite (Puerto 8081) → api-gateway-base (Puerto 8080) → Frontend Kotlin
+
+
+### Instrucciones de instalación paso a paso
+    
+  - Clona el repositorio Backend: git clone https://github.com/MementoMoriReload/Backend_Proyecto_Corredor_Yanac
+
+  - Inicia MySQL (en XAMPP, botón Start en la fila MySQL). La base panalsuite_db se creará automáticamente.
+
+  - En la carpeta Panalsuite   (Puerto 8081) ejecuta:  
+      ```http
+      .\mvnw.cmd spring-boot:run.
+      ```
+
+
+
+  - En la carpeta api-gateway-base (Puerto 8081) ejecuta: 
+    ```http
+    .\mvnw.cmd spring-boot:run.
+      ```
+
+  - Clona el repositorio Frontend: git clone https://github.com/MementoMoriReload/Proyecto_Corredor_Yanac
+
+  - Utilizar emuladores con nivel de API <= 36
+
+  - Runnear la APP    
 
 ### Documentación Swagger
 
