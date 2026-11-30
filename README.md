@@ -6,6 +6,23 @@
 - [Jose Corredor](https://github.com/MementoMoriReload)
 - [Matias Yanac](https://github.com/Matiasdyv)
 
+## Información General
+
+### Arquitectura
+Frontend Kotlin → API Gateway (Puerto 8080) → Panalsuite (Puerto 8081) → Base de Datos MySQL **panalsuite_db**.
+
+### Documentación Swagger
+
+[Panalsuite Swagger](http://localhost:8081/doc/swagger-ui/index.html#/)
+
+### Roles
+- Administrador (ADMIN)
+- Gerente (MANAGER) 
+- Supervisor (SUPERVISOR)
+- Resolutor (RESOLVER)  
+- Solicitante (REQUESTER)
+
+
 ## Endpoints
 
 #### AuthController
@@ -148,7 +165,11 @@
 ```
 PLACEHOLDER
 ```
-## 
+## Diagramas
+![Arquitectura](https://github.com/MementoMoriReload/Backend_Proyecto_Corredor_Yanac/blob/main/Diagramas/DiagramaDeArquitectura.png?raw=true)
+![Flujos](https://github.com/MementoMoriReload/Backend_Proyecto_Corredor_Yanac/blob/main/Diagramas/DiagramaDeFlujo.png?raw=true)
+
+##
 
 ![Logo](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Logo_DuocUC.svg/1280px-Logo_DuocUC.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail)
 
