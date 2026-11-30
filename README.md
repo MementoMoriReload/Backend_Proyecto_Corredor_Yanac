@@ -160,11 +160,6 @@ Frontend Kotlin → API Gateway (Puerto 8080) → Panalsuite (Puerto 8081) → B
 | :-------- | :------- | :------------------------- |
 | `ticketId` | `Long` | **Required**. Id de ticket |
 
-## Documentación Swagger
-
-```
-PLACEHOLDER
-```
 ## Diagramas
 ![Arquitectura](https://github.com/MementoMoriReload/Backend_Proyecto_Corredor_Yanac/blob/main/Diagramas/DiagramaDeArquitectura.png?raw=true)
 ![Flujos](https://github.com/MementoMoriReload/Backend_Proyecto_Corredor_Yanac/blob/main/Diagramas/DiagramaDeFlujo.png?raw=true)
