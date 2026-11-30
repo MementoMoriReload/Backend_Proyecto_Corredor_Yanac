@@ -2,17 +2,14 @@ package com.example.panalsuite.controller;
 
 import com.example.panalsuite.DTO.*;
 import com.example.panalsuite.Service.TicketService;
-import com.example.panalsuite.model.Ticket;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.xml.stream.events.Comment;
 import java.util.List;
 
 @RestController

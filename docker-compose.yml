@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ALLOW_EMPTY_PASSWORD: ${MYSQL_ALLOW_EMPTY_PASSWORD:-yes}
+      MYSQL_DATABASE: panalsuite_db
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  panalsuite:
+    build: ./Panalsuite
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/panalsuite_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+    expose:
+      - "8081"
+
+  gateway:
+    build: ./api-gateway-base
+    restart: unless-stopped
+    depends_on:
+      - panalsuite
+    environment:
+      PANALSUITE_URL: http://panalsuite:8081
+    ports:
+      - "8080:8080"
+
+volumes:
+  db_data:
